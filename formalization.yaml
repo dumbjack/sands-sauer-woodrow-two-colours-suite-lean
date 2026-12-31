@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: sands_sauer_woodrow_two_colours_suite
+  description: Unified Lean 4 formalization of two monochromatic reachability theorems in arc-coloured finite tournaments (Sands–Sauer–Woodrow 1982 and Galeana-Sánchez–Rojas-Monroy 2005 / 2009).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C20
+  - 05C15
+  - 05C38
+sources:
+- title: On monochromatic paths in edge-coloured digraphs
+  authors:
+  - Bill Sands
+  - Norbert Sauer
+  - Robert Woodrow
+  location: https://doi.org/10.1016/0095-8956(82)90047-8
+  type: paper
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: 'Journal of Combinatorial Theory, Series B 33(3) (1982), pp. 271-275. Proves that every finite 2-edge-coloured tournament has a vertex reaching all vertices by monochromatic directed paths. Target theorems in this unified bundle: SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours, SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours_at_each_vertex.'
+- title: Monochromatic paths and at most 2-coloured arc sets in edge-coloured tournaments
+  type: paper
+  authors:
+  - Hortensia Galeana-Sánchez
+  - Rocío Rojas-Monroy
+  location: Graphs and Combinatorics 21 (2005), 307–317
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Original proof of the at-most-two-colours-per-vertex case of the 3-colour Sands–Sauer–Woodrow conjecture.
+- title: On 3-coloured tournaments
+  type: preprint
+  authors:
+  - Agelos Georgakopoulos
+  - Philipp Sprüssel
+  location: https://arxiv.org/abs/0904.1967
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Elementary minimal-counterexample proof (Theorem 3.1) formalized in Solution.lean.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Other/SandsSauerWoodrow.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Other/SandsSauerWoodrow.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statements: SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours, SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours_at_each_vertex.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Other/SandsSauerWoodrow.lean
+  relationship: adapts
+  note: Adapted all 2 target statements from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://github.com/dumbjack/sands-sauer-woodrow-two-colours-lean/tree/b806d515ea4399b4f9e7f16e110007211a503585
+  relationship: supersedes
+  note: Consolidated into unified repository sands-sauer-woodrow-two-colours-suite-lean.
+- id: https://github.com/dumbjack/sands-sauer-woodrow-two-colours-at-each-vertex-lean/tree/2b9518dafdbf4888d74a4c24fff50a506732c8f0
+  relationship: supersedes
+  note: Consolidated into unified repository sands-sauer-woodrow-two-colours-suite-lean.
+status:
+  scope: Unified Lean 4 formalization of 2 theorems from google-deepmind/formal-conjectures (FormalConjectures/Other/SandsSauerWoodrow.lean); 0 sorry in Solution, while Challenge.lean intentionally retains sorry placeholders for comparator verification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria, coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon generated and refined the Lean formalization and assisted with verification under human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean compilation, axiom checks, and upstream alignment checks. No independent human review of the mathematical proofs is claimed.
+alignment:
+  namespace: SandsSauerWoodrow
+  statements:
+  - name: sands_sauer_woodrow.variants.two_colours
+    status: exact
+    note: Exact match verified against FormalConjectures/Other/SandsSauerWoodrow.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: sands_sauer_woodrow.variants.two_colours_at_each_vertex
+    status: exact
+    note: Exact match verified against FormalConjectures/Other/SandsSauerWoodrow.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.

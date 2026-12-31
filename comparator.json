@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours",
+    "SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours_at_each_vertex"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
